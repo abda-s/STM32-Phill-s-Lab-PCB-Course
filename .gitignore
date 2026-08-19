@@ -1,0 +1,38 @@
+# KiCad generated files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+*.kicad_prl
+*.sch-bak
+*~
+_autosave-*
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+
+# Lock files
+~*.lck
+
+# Netlist files (exported from schematic)
+*.net
+
+# Autorouter files (exported from PCB)
+*.dsn
+*.ses
+
+# Simulation outputs
+*.raw
+*.log
+*.csv
+
+# Gerber output folders/files
+gerber/
+gerbers/
+output/
+
+# macOS
+.DS_Store
