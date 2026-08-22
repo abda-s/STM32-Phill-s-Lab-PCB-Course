@@ -58,21 +58,18 @@ end to end:
 |------|-------------|
 | [docs/schematic.pdf](docs/schematic.pdf) | Full schematic (PDF) |
 | [docs/schematic.svg](docs/schematic.svg) | Schematic (SVG, viewable in browser) |
-| [docs/pcb_front.svg](docs/pcb_front.svg) | PCB layout — top side |
-| [docs/pcb_back.svg](docs/pcb_back.svg) | PCB layout — bottom side |
+| [docs/pcb_top_and_bottom.png](docs/pcb_top_and_bottom.png) | PCB layout — top side (top), bottom side (bottom) |
 | [docs/pcb_3d_front.png](docs/pcb_3d_front.png) | 3D render — top |
 
 ### Schematic
 
 ![Schematic](docs/schematic.svg)
 
-### PCB Layout — Top Side
+### PCB Layout
 
-<img src="docs/pcb_front.svg" alt="PCB top (F.Cu)" width="550">
+Top side (F.Cu) shown on top, bottom side (B.Cu) shown below:
 
-### PCB Layout — Bottom Side
-
-<img src="docs/pcb_back.svg" alt="PCB bottom (B.Cu)" width="550">
+<img src="docs/pcb_top_and_bottom.png" alt="PCB top and bottom" width="550">
 
 
 ## Design Notes
