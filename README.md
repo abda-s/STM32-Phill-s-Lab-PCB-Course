@@ -1,9 +1,16 @@
 # STM32 Course PCB — V0.1
 
 A beginner-friendly **introduction to STM32 hardware design and KiCad**. This is a minimal
-Blue Pill-style board built around the **STM32F103C8T6** (ARM Cortex-M3), designed while
-following an STM32 + KiCad course. It is intentionally kept simple — this is a learning
-project, not a production-ready design.
+black-pill-style board built around the **STM32F103C8T6** (ARM Cortex-M3), designed while
+following [Phil's Lab](https://www.youtube.com/@PhilsLab)'s free full tutorial:
+
+> **[KiCad 6 STM32 PCB Design Full Tutorial — Phil's Lab #65](https://youtu.be/aVUqaB0IMh4)**
+> A ~1h40m step-by-step walkthrough of an STM32-based PCB — schematic creation, two-layer
+> layout and routing, through to manufacturing files.
+
+This project is **just a beginner intro** to STM32 hardware design and KiCad — the design is
+intentionally kept simple (no ESD protection, no fancy features) while following good design
+practices taught in the course. It is a learning project, not production-ready hardware.
 
 ![3D render front](docs/pcb_3d_front.png)
 
@@ -15,6 +22,35 @@ project, not a production-ready design.
 - **Clock:** 8 MHz crystal with load capacitors
 - **Debug/IO:** SWD header, I2C bus with pull-ups
 - 4x mounting holes
+
+## Course Overview
+
+The video covers the complete PCB design workflow in three stages. This project follows it
+end to end:
+
+### 1. Schematic
+- **STM32 microcontroller & decoupling** — one 100nF cap per VDD/VBAT pin, based on ST recommendations
+- **Configuration pins** — BOOT0 (run vs. bootloader mode) and NRST behavior
+- **Pin-out planning** with STM32CubeIDE
+- **Crystal circuitry** — load capacitor calculation from the crystal's CL spec
+- **USB** — device-only design, D+ pull-up resistor per AN4879, differential pair routing
+- **Power supply & connectors** — AMS1117-3.3 LDO, ferrite bead for the analog rail, USB Micro-B
+- **Electrical Rules Check (ERC)** and annotation
+- **Footprint assignment**
+
+### 2. Layout
+- **PCB set-up** — two-layer board stackup, track/via sizes, grid settings
+- Placing the MCU with decoupling caps and crystal close by first
+- **USB and SWD layout**
+- Changing footprints, adding 3D models
+- Switch & connector placement, power supply layout
+- **Mounting holes and board outline**
+
+### 3. Routing & Manufacturing
+- Decoupling and crystal routing first (short traces)
+- Signal routing, then power routing
+- Finishing touches and **Design Rules Check (DRC)**
+- Producing manufacturing files: **BOM, CPL, Gerber, drill** (e.g. for JLCPCB assembly)
 
 ## Documentation
 
@@ -86,9 +122,9 @@ These are the notes taken directly on the schematic during the design process:
 
 ## Status
 
-This repository currently contains the completed PCB (V0.1). Additional sections will be
-added as the course progresses.
+This repository contains the completed PCB (V0.1) following the full tutorial above.
 
 ## Tools
 
-- KiCad 10.x
+- [KiCad](https://www.kicad.org/) 10.x (the course itself uses KiCad 6, but the workflow is nearly identical)
+- STM32CubeIDE for pin-out planning
