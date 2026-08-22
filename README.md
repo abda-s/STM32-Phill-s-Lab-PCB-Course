@@ -68,11 +68,11 @@ end to end:
 
 ### PCB Layout — Top Side
 
-<img src="docs/pcb_front.svg" alt="PCB top" width="600">
+<img src="docs/pcb_front.svg" alt="PCB top (F.Cu)" width="750">
 
 ### PCB Layout — Bottom Side
 
-<img src="docs/pcb_back.svg" alt="PCB bottom" width="600">
+<img src="docs/pcb_back.svg" alt="PCB bottom (B.Cu)" width="750">
 
 
 ## Design Notes
