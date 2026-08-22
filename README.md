@@ -12,7 +12,7 @@ This project is **just a beginner intro** to STM32 hardware design and KiCad —
 intentionally kept simple (no ESD protection, no fancy features) while following good design
 practices taught in the course. It is a learning project, not production-ready hardware.
 
-![3D render front](docs/pcb_3d_front.png)
+![3D render — orthographic 3/4 isometric](docs/pcb_3d_iso.png)
 
 ## Features
 
@@ -72,11 +72,9 @@ Both copper layers overlaid — top (F.Cu, red) and bottom (B.Cu, blue) shown to
 
 <img src="docs/pcb_overlay.png" alt="PCB both layers overlaid" width="550">
 
-### 3D Render — Orthographic 3/4 Isometric
+### 3D Render — Top View
 
-Rendered orthographically (no perspective distortion) from a 3/4 angle, with balanced key/fill/side lighting, a soft contact shadow, and high-quality raytracing:
-
-<img src="docs/pcb_3d_iso.png" alt="PCB 3D isometric render" width="550">
+![3D render top](docs/pcb_3d_front.png)
 
 
 ## Design Notes
