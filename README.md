@@ -68,11 +68,11 @@ end to end:
 
 ### PCB Layout — Top Side
 
-![PCB top](docs/pcb_front.svg)
+<img src="docs/pcb_front.svg" alt="PCB top" width="750">
 
 ### PCB Layout — Bottom Side
 
-![PCB bottom](docs/pcb_back.svg)
+<img src="docs/pcb_back.svg" alt="PCB bottom" width="750">
 
 
 ## Design Notes
