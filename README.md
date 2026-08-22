@@ -60,7 +60,7 @@ end to end:
 | [docs/schematic.svg](docs/schematic.svg) | Schematic (SVG, viewable in browser) |
 | [docs/pcb_overlay.png](docs/pcb_overlay.png) | PCB layout — both layers overlaid (F.Cu red, B.Cu blue) |
 | [docs/pcb_3d_front.png](docs/pcb_3d_front.png) | 3D render — top |
-| [docs/pcb_3d_iso.png](docs/pcb_3d_iso.png) | 3D render — 3/4 isometric |
+| [docs/pcb_3d_iso.png](docs/pcb_3d_iso.png) | 3D render — orthographic 3/4 isometric |
 
 ### Schematic
 
@@ -72,7 +72,9 @@ Both copper layers overlaid — top (F.Cu, red) and bottom (B.Cu, blue) shown to
 
 <img src="docs/pcb_overlay.png" alt="PCB both layers overlaid" width="550">
 
-### 3D Render — 3/4 Isometric
+### 3D Render — Orthographic 3/4 Isometric
+
+Rendered orthographically (no perspective distortion) from a 3/4 angle, with balanced key/fill/side lighting, a soft contact shadow, and high-quality raytracing:
 
 <img src="docs/pcb_3d_iso.png" alt="PCB 3D isometric render" width="550">
 
