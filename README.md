@@ -58,7 +58,7 @@ end to end:
 |------|-------------|
 | [docs/schematic.pdf](docs/schematic.pdf) | Full schematic (PDF) |
 | [docs/schematic.svg](docs/schematic.svg) | Schematic (SVG, viewable in browser) |
-| [docs/pcb_top_and_bottom.png](docs/pcb_top_and_bottom.png) | PCB layout — top side (top), bottom side (bottom) |
+| [docs/pcb_overlay.png](docs/pcb_overlay.png) | PCB layout — both layers overlaid (F.Cu red, B.Cu blue) |
 | [docs/pcb_3d_front.png](docs/pcb_3d_front.png) | 3D render — top |
 
 ### Schematic
@@ -67,9 +67,9 @@ end to end:
 
 ### PCB Layout
 
-Top side (F.Cu) shown on top, bottom side (B.Cu) shown below:
+Both copper layers overlaid — top (F.Cu, red) and bottom (B.Cu, blue) shown together:
 
-<img src="docs/pcb_top_and_bottom.png" alt="PCB top and bottom" width="550">
+<img src="docs/pcb_overlay.png" alt="PCB both layers overlaid" width="550">
 
 
 ## Design Notes
