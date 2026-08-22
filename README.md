@@ -61,7 +61,6 @@ end to end:
 | [docs/pcb_front.svg](docs/pcb_front.svg) | PCB layout — top side |
 | [docs/pcb_back.svg](docs/pcb_back.svg) | PCB layout — bottom side |
 | [docs/pcb_3d_front.png](docs/pcb_3d_front.png) | 3D render — top |
-| [docs/pcb_3d_back.png](docs/pcb_3d_back.png) | 3D render — bottom |
 
 ### Schematic
 
@@ -75,9 +74,6 @@ end to end:
 
 ![PCB bottom](docs/pcb_back.svg)
 
-### 3D Renders
-
-![3D render back](docs/pcb_3d_back.png)
 
 ## Design Notes
 
