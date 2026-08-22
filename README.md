@@ -1,0 +1,94 @@
+# STM32 Course PCB — V0.1
+
+A beginner-friendly **introduction to STM32 hardware design and KiCad**. This is a minimal
+Blue Pill-style board built around the **STM32F103C8T6** (ARM Cortex-M3), designed while
+following an STM32 + KiCad course. It is intentionally kept simple — this is a learning
+project, not a production-ready design.
+
+![3D render front](docs/pcb_3d_front.png)
+
+## Features
+
+- **MCU:** STMicroelectronics STM32F103C8T6 (Cortex-M3, 48-pin)
+- **Power supply:** AMS1117-3.3 linear regulator, powered from USB (5V VBUS)
+- **USB:** Micro-B connector, device-only USB-FS design
+- **Clock:** 8 MHz crystal with load capacitors
+- **Debug/IO:** SWD header, I2C bus with pull-ups
+- 4x mounting holes
+
+## Documentation
+
+| File | Description |
+|------|-------------|
+| [docs/schematic.pdf](docs/schematic.pdf) | Full schematic (PDF) |
+| [docs/schematic.svg](docs/schematic.svg) | Schematic (SVG, viewable in browser) |
+| [docs/pcb_front.svg](docs/pcb_front.svg) | PCB layout — top side |
+| [docs/pcb_back.svg](docs/pcb_back.svg) | PCB layout — bottom side |
+| [docs/pcb_3d_front.png](docs/pcb_3d_front.png) | 3D render — top |
+| [docs/pcb_3d_back.png](docs/pcb_3d_back.png) | 3D render — bottom |
+
+### Schematic
+
+![Schematic](docs/schematic.svg)
+
+### PCB Layout — Top Side
+
+![PCB top](docs/pcb_front.svg)
+
+### PCB Layout — Bottom Side
+
+![PCB bottom](docs/pcb_back.svg)
+
+### 3D Renders
+
+![3D render back](docs/pcb_3d_back.png)
+
+## Design Notes
+
+These are the notes taken directly on the schematic during the design process:
+
+### Power Supply
+- Capacitor values for the regulator were taken from the datasheet.
+- A bulk capacitor is included as good design practice.
+- The ferrite bead is a resistive load that dissipates heat at high frequencies.
+- VBUS (USB power) is typically noisy; filtering could be added but is acceptable for this basic PCB.
+
+### Decoupling
+- One decoupling capacitor per VDD and VBAT pin; 100nF selected based on ST recommendations.
+- The analog supply (**+3.3VA**) is kept separate from the digital supply via a ferrite bead,
+  with an additional decoupling capacitor for VDDA.
+
+### MCU Configuration
+- **BOOT0:** pulled LOW → MCU executes code normally; pulled HIGH → MCU enters bootloader
+  (can accept instructions over USB, UART, or I2C).
+- **NRST:** pin is LOW when in reset. The MCU has an internal pull-up, so it can be left
+  floating. A reset button could be added here, but a capacitor was used instead to keep NRST
+  high and prevent accidental resets.
+- **VBAT:** can be connected to an external battery for RTC usage, or simply tied to VCC.
+
+### Crystal Oscillator
+- Load capacitance calculation: take the crystal's load capacitance (10pF), subtract stray
+  capacitance (~3–5pF), multiply by 2 → `CL = 2 × (CL0 − Ca)` = `2 × (10pF − 5pF) = 10pF`.
+- Reference: [ST oscillator design guide (AN2867)](https://www.st.com/resource/en/application_note/cd00221665-oscillator-design-guide-for-stm8af-al-s-stm32-mcus-and-mpus-stmicroelectronics.pdf)
+
+### USB
+- The 1.5K resistor on D+ is based on application note AN4879 from ST — required for the
+  STM32F1 series. The 1.5K value was also chosen because it's already used elsewhere in the
+  design, reducing BOM size.
+- This is a device-only USB design, so the cable shield is not connected to GND.
+- No external ESD protection is included since this is an introductory tutorial project
+  (some STM MCUs may have internal ESD protection — check the datasheet).
+- USB differential pair routing: KiCad recognizes the pair by the `+` / `-` suffix in net labels.
+
+### I2C Pull-ups
+- Standard pull-up value is 2.2K, values as low as 1K are acceptable. 1.5K was used here to
+  reduce the BOM size.
+
+## Status
+
+This repository currently contains the completed PCB (V0.1). Additional sections will be
+added as the course progresses.
+
+## Tools
+
+- KiCad 10.x
